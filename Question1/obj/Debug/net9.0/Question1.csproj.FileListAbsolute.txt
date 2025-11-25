@@ -1,0 +1,14 @@
+C:\Users\hussa\Desktop\Adv Prog\20065768 CA1\Question1\obj\Debug\net9.0\Question1.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\hussa\Desktop\Adv Prog\20065768 CA1\Question1\obj\Debug\net9.0\Question1.AssemblyInfoInputs.cache
+C:\Users\hussa\Desktop\Adv Prog\20065768 CA1\Question1\obj\Debug\net9.0\Question1.AssemblyInfo.cs
+C:\Users\hussa\Desktop\Adv Prog\20065768 CA1\Question1\obj\Debug\net9.0\Question1.csproj.CoreCompileInputs.cache
+C:\Users\hussa\Desktop\Adv Prog\20065768 CA1\Question1\bin\Debug\net9.0\Question1.exe
+C:\Users\hussa\Desktop\Adv Prog\20065768 CA1\Question1\bin\Debug\net9.0\Question1.deps.json
+C:\Users\hussa\Desktop\Adv Prog\20065768 CA1\Question1\bin\Debug\net9.0\Question1.runtimeconfig.json
+C:\Users\hussa\Desktop\Adv Prog\20065768 CA1\Question1\bin\Debug\net9.0\Question1.dll
+C:\Users\hussa\Desktop\Adv Prog\20065768 CA1\Question1\bin\Debug\net9.0\Question1.pdb
+C:\Users\hussa\Desktop\Adv Prog\20065768 CA1\Question1\obj\Debug\net9.0\Question1.dll
+C:\Users\hussa\Desktop\Adv Prog\20065768 CA1\Question1\obj\Debug\net9.0\refint\Question1.dll
+C:\Users\hussa\Desktop\Adv Prog\20065768 CA1\Question1\obj\Debug\net9.0\Question1.pdb
+C:\Users\hussa\Desktop\Adv Prog\20065768 CA1\Question1\obj\Debug\net9.0\Question1.genruntimeconfig.cache
+C:\Users\hussa\Desktop\Adv Prog\20065768 CA1\Question1\obj\Debug\net9.0\ref\Question1.dll
