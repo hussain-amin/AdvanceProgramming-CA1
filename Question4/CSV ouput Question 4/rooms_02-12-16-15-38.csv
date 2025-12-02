@@ -1,0 +1,18 @@
+Hotel,Name,Price,Details,Features
+Hotel 1,Standard Single Room,$50/night,A cozy room perfect for solo travelers. Includes basic amenities for a comfortable stay.,"Free WiFi, TV, Air Conditioning, Single Bed"
+Hotel 1,Deluxe Double Room,$80/night,"Spacious room with modern decor, ideal for couples or small families.","Free WiFi, TV, Air Conditioning, Double Bed, Mini Fridge"
+Hotel 1,Suite,$150/night,"Luxurious suite with separate living area, perfect for extended stays or special occasions.","Free WiFi, TV, Air Conditioning, King Bed, Mini Fridge, Balcony, Room Service"
+Hotel 1,Family Room,$120/night,"Large room designed for families, with extra space and amenities for kids.","Free WiFi, TV, Air Conditioning, Two Double Beds, Mini Fridge, Kids' Play Area"
+Hotel 1,Penthouse,$300/night,Exclusive top-floor penthouse with stunning views and premium services.,"Free WiFi, TV, Air Conditioning, King Bed, Mini Fridge, Balcony, Room Service, Jacuzzi, City View"
+Hotel 1,Budget Room,$40/night,"Affordable option for budget-conscious travelers, with essential amenities.","Free WiFi, TV, Air Conditioning, Single Bed"
+Hotel 1,Executive Room,$100/night,Business-friendly room with workspace and modern comforts for professionals.,"Free WiFi, TV, Air Conditioning, King Bed, Mini Fridge, Desk, Coffee Maker"
+
+--- HOTEL 2 ---
+
+Hotel 2,Standard Single Room,$50/night,A cozy room perfect for solo travelers. Includes basic amenities for a comfortable stay.,"Free WiFi, TV, Air Conditioning, Single Bed"
+Hotel 2,Deluxe Double Room,$80/night,"Spacious room with modern decor, ideal for couples or small families.","Free WiFi, TV, Air Conditioning, Double Bed, Mini Fridge"
+Hotel 2,Suite,$150/night,"Luxurious suite with separate living area, perfect for extended stays or special occasions.","Free WiFi, TV, Air Conditioning, King Bed, Mini Fridge, Balcony, Room Service"
+Hotel 2,Family Room,$120/night,"Large room designed for families, with extra space and amenities for kids.","Free WiFi, TV, Air Conditioning, Two Double Beds, Mini Fridge, Kids' Play Area"
+Hotel 2,Penthouse,$300/night,Exclusive top-floor penthouse with stunning views and premium services.,"Free WiFi, TV, Air Conditioning, King Bed, Mini Fridge, Balcony, Room Service, Jacuzzi, City View"
+Hotel 2,Budget Room,$40/night,"Affordable option for budget-conscious travelers, with essential amenities.","Free WiFi, TV, Air Conditioning, Single Bed"
+Hotel 2,Executive Room,$100/night,Business-friendly room with workspace and modern comforts for professionals.,"Free WiFi, TV, Air Conditioning, King Bed, Mini Fridge, Desk, Coffee Maker"

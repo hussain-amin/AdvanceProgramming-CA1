@@ -1,0 +1,54 @@
+{
+  "Airbnb": [
+    {
+      "name": "Cozy Downtown Apartment",
+      "price": "$120 per night",
+      "description": "Modern 1-bedroom apartment in city center with WiFi",
+      "url": "sample",
+      "dates": "2025-12-01 to 2025-12-10",
+      "scraped_at": "2025-11-26 15:58:03"
+    },
+    {
+      "name": "Luxury Hotel Suite",
+      "price": "$280 per night",
+      "description": " 5-star hotel suite with pool, gym, and restaurant",
+      "url": "sample",
+      "dates": "2025-12-01 to 2025-12-10",
+      "scraped_at": "2025-11-26 15:58:03"
+    },
+    {
+      "name": "Budget Hostel Dorm",
+      "price": "$35 per night",
+      "description": "Shared dorm room with common areas and kitchen",
+      "url": "sample",
+      "dates": "2025-12-01 to 2025-12-10",
+      "scraped_at": "2025-11-26 15:58:03"
+    }
+  ],
+  "Booking.com": [
+    {
+      "name": "Cozy Downtown Apartment",
+      "price": "$120 per night",
+      "description": "Modern 1-bedroom apartment in city center with WiFi",
+      "url": "sample",
+      "dates": "2025-12-01 to 2025-12-10",
+      "scraped_at": "2025-11-26 15:58:04"
+    },
+    {
+      "name": "Luxury Hotel Suite",
+      "price": "$280 per night",
+      "description": " 5-star hotel suite with pool, gym, and restaurant",
+      "url": "sample",
+      "dates": "2025-12-01 to 2025-12-10",
+      "scraped_at": "2025-11-26 15:58:04"
+    },
+    {
+      "name": "Budget Hostel Dorm",
+      "price": "$35 per night",
+      "description": "Shared dorm room with common areas and kitchen",
+      "url": "sample",
+      "dates": "2025-12-01 to 2025-12-10",
+      "scraped_at": "2025-11-26 15:58:04"
+    }
+  ]
+}
