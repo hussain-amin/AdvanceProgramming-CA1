@@ -34,6 +34,4 @@ class PhoneBook
     {
         Console.WriteLine($"{index}. {FirstName} {LastName} ({MobileNumber})");
     }
-
-
 }

@@ -3,7 +3,7 @@ using System.Text.Json;
 
 class Program
 {
-    static string dataFile = "contacts.json";
+    static string dataFile = "C:\\Users\\hussa\\Desktop\\Adv Prog\\20065768 CA1\\Question1\\contacts.json";
 
     static void Main()
     {
@@ -18,6 +18,7 @@ class Program
             Console.WriteLine("3: Show Contact Details");
             Console.WriteLine("4: Update Contact");
             Console.WriteLine("5: Delete Contact");
+            Console.WriteLine("6: Search Contact");
             Console.WriteLine("0: Exit");
             Console.Write("Select an option: ");
             string? choice = Console.ReadLine();
@@ -41,6 +42,9 @@ class Program
                 case "5":
                     DeleteContact(contacts);
                     SaveContacts(contacts);
+                    break;
+                case "6":
+                    SearchContact(contacts);
                     break;
                 case "0":
                     running = false;
@@ -67,24 +71,36 @@ class Program
         Console.Write("Mobile Number (9 digits, cannot start with 0). Example: 712345678\nMobile Number: ");
         string mobile = Console.ReadLine() ?? "";
         // enforce non-zero, 9-digit, positive number
-        while (!IsValidMobile(mobile))
+        while (!IsValidMobile(mobile) || ContactExists(contacts, mobile, null))
         {
-            Console.WriteLine("Invalid mobile number. Enter exactly 9 digits, digits only, and do not start with 0. Example: 712345678");
+            if (!IsValidMobile(mobile))
+                Console.WriteLine("Invalid mobile number. Enter exactly 9 digits, digits only, and do not start with 0. Example: 712345678");
+            else
+                Console.WriteLine("This mobile number already exists! Please use a different one.");
             Console.Write("Mobile Number: ");
             mobile = Console.ReadLine() ?? "";
         }
 
         Console.Write("Email (example: user@example.com)\nEmail: ");
         string email = Console.ReadLine() ?? "";
-        while (!IsValidEmail(email))
+        while (!IsValidEmail(email) || ContactExists(contacts, null, email))
         {
-            Console.WriteLine("Invalid email address. Enter a valid email like user@example.com");
+            if (!IsValidEmail(email))
+                Console.WriteLine("Invalid email address. Enter a valid email like user@example.com");
+            else
+                Console.WriteLine("This email already exists! Please use a different one.");
             Console.Write("Email: ");
             email = Console.ReadLine() ?? "";
         }
 
-        Console.Write("Birthdate: ");
+        Console.Write("Birthdate (format: dd/mm/yyyy, year cannot exceed 2025)\nBirthdate: ");
         string birthdate = Console.ReadLine() ?? "";
+        while (!IsValidBirthdate(birthdate))
+        {
+            Console.WriteLine("Invalid birthdate. Use format dd/mm/yyyy and year must be 2025 or earlier. Example: 25/12/2000");
+            Console.Write("Birthdate: ");
+            birthdate = Console.ReadLine() ?? "";
+        }
 
         contacts.Add(new PhoneBook(first, last, company, mobile, email, birthdate));
         Console.WriteLine("Contact added successfully!\n");
@@ -139,38 +155,41 @@ class Program
         {
             var contact = contacts[index - 1];
 
-            Console.WriteLine("Leave field blank to keep existing value.");
+            Console.WriteLine("\n*****To keep a value unchanged, just press Enter.\n");
 
-            Console.Write($"First Name ({contact.FirstName}): ");
+            Console.Write($"First Name ({contact.FirstName}) - Press Enter to skip: ");
             string? newFirst = Console.ReadLine();
             if (!string.IsNullOrWhiteSpace(newFirst))
             {
                 contact.FirstName = newFirst;
             }
 
-            Console.Write($"Last Name ({contact.LastName}): ");
+            Console.Write($"Last Name ({contact.LastName}) - Press Enter to skip: ");
             string? newLast = Console.ReadLine();
             if (!string.IsNullOrWhiteSpace(newLast)) 
             {
                 contact.LastName = newLast;
             }
 
-            Console.Write($"Company ({contact.Company}): ");
+            Console.Write($"Company ({contact.Company}) - Press Enter to skip: ");
             string? newCompany = Console.ReadLine();
             if (!string.IsNullOrWhiteSpace(newCompany)) 
             {
                 contact.Company = newCompany;
             }
 
-            Console.Write($"Mobile Number ({contact.MobileNumber}): ");
+            Console.Write($"Mobile Number ({contact.MobileNumber}) - Press Enter to skip: ");
             string? newMobile = Console.ReadLine();
             if (!string.IsNullOrWhiteSpace(newMobile)) 
             {
                 // keep asking until valid or user leaves blank to cancel change
-                while (!IsValidMobile(newMobile))
+                while (!IsValidMobile(newMobile) || (newMobile != contact.MobileNumber && ContactExists(contacts, newMobile, null)))
                 {
-                    Console.WriteLine("Invalid mobile number. Enter exactly 9 digits, digits only, and do not start with 0. Example: 712345678\nOr leave blank to keep existing.");
-                    Console.Write($"Mobile Number ({contact.MobileNumber}): ");
+                    if (!IsValidMobile(newMobile))
+                        Console.WriteLine("Invalid mobile number. Enter exactly 9 digits, digits only, and do not start with 0. Example: 712345678");
+                    else
+                        Console.WriteLine("This mobile number already exists! Please use a different one.");
+                    Console.Write($"Mobile Number ({contact.MobileNumber}) - Press Enter to skip: ");
                     newMobile = Console.ReadLine();
                     if (string.IsNullOrWhiteSpace(newMobile)) break;
                 }
@@ -180,14 +199,17 @@ class Program
                 }
             }
 
-            Console.Write($"Email ({contact.Email}): ");
+            Console.Write($"Email ({contact.Email}) - Press Enter to skip: ");
             string? newEmail = Console.ReadLine();
             if (!string.IsNullOrWhiteSpace(newEmail)) 
             {
-                while (!IsValidEmail(newEmail))
+                while (!IsValidEmail(newEmail) || (newEmail != contact.Email && ContactExists(contacts, null, newEmail)))
                 {
-                    Console.WriteLine("Invalid email address. Enter a valid email like user@example.com or leave blank to keep existing.");
-                    Console.Write($"Email ({contact.Email}): ");
+                    if (!IsValidEmail(newEmail))
+                        Console.WriteLine("Invalid email address. Enter a valid email like user@example.com");
+                    else
+                        Console.WriteLine("This email already exists! Please use a different one.");
+                    Console.Write($"Email ({contact.Email}) - Press Enter to skip: ");
                     newEmail = Console.ReadLine();
                     if (string.IsNullOrWhiteSpace(newEmail)) break;
                 }
@@ -197,12 +219,21 @@ class Program
                 }
             }
 
-            Console.Write($"Birthdate ({contact.Birthdate}): ");
+            Console.Write($"Birthdate ({contact.Birthdate}) - Press Enter to skip: ");
             string? newBirth = Console.ReadLine();
             if (!string.IsNullOrWhiteSpace(newBirth))
             {
-                contact.Birthdate = newBirth;
-
+                while (!IsValidBirthdate(newBirth))
+                {
+                    Console.WriteLine("Invalid birthdate. Use format dd/mm/yyyy and year must be 2025 or earlier. Example: 25/12/2000");
+                    Console.Write($"Birthdate ({contact.Birthdate}) - Press Enter to skip: ");
+                    newBirth = Console.ReadLine();
+                    if (string.IsNullOrWhiteSpace(newBirth)) break;
+                }
+                if (!string.IsNullOrWhiteSpace(newBirth) && IsValidBirthdate(newBirth))
+                {
+                    contact.Birthdate = newBirth;
+                }
             }
             
             Console.WriteLine("Contact updated successfully!");
@@ -225,8 +256,20 @@ class Program
         Console.Write("\nEnter contact number to delete: ");
         if (int.TryParse(Console.ReadLine(), out int index) && index > 0 && index <= contacts.Count)
         {
-            contacts.RemoveAt(index - 1);
-            Console.WriteLine("Contact deleted successfully!");
+            var contact = contacts[index - 1];
+            Console.WriteLine($"\nYou are about to delete: {contact.FirstName} {contact.LastName} ({contact.Email})");
+            Console.Write("Are you sure? (yes/no): ");
+            string? confirmation = Console.ReadLine()?.ToLower();
+            
+            if (confirmation == "yes" || confirmation == "y")
+            {
+                contacts.RemoveAt(index - 1);
+                Console.WriteLine("Contact deleted successfully!");
+            }
+            else
+            {
+                Console.WriteLine("Deletion cancelled.");
+            }
         }
         else
         {
@@ -278,5 +321,105 @@ class Program
         {
             return false;
         }
+    }
+
+    static bool IsValidBirthdate(string? input)
+    {
+        if (string.IsNullOrWhiteSpace(input)) return false;
+        string s = input.Trim();
+        
+        // Check format dd/mm/yyyy
+        if (!System.Text.RegularExpressions.Regex.IsMatch(s, @"^\d{2}/\d{2}/\d{4}$"))
+            return false;
+        
+        string[] parts = s.Split('/');
+        if (!int.TryParse(parts[0], out int day) || !int.TryParse(parts[1], out int month) || !int.TryParse(parts[2], out int year))
+            return false;
+        
+        // Year cannot exceed 2025
+        if (year > 2025)
+            return false;
+        
+        // Valid day range
+        if (day < 1 || day > 31)
+            return false;
+        
+        // Valid month range
+        if (month < 1 || month > 12)
+            return false;
+        
+        return true;
+    }
+
+    static void SearchContact(List<PhoneBook> contacts)
+    {
+        if (contacts.Count == 0)
+        {
+            Console.WriteLine("No contacts to search.");
+            return;
+        }
+
+        Console.WriteLine("\n===== SEARCH CONTACT =====");
+        Console.WriteLine("1: Search by Name");
+        Console.WriteLine("2: Search by Phone Number");
+        Console.Write("Select search option: ");
+        string? searchChoice = Console.ReadLine();
+
+        List<PhoneBook> results = new List<PhoneBook>();
+
+        if (searchChoice == "1")
+        {
+            Console.Write("Enter name to search (first or last name): ");
+            string? searchTerm = Console.ReadLine()?.ToLower();
+            
+            if (!string.IsNullOrWhiteSpace(searchTerm))
+            {
+                results = contacts.FindAll(c => 
+                    c.FirstName.ToLower().Contains(searchTerm) || 
+                    c.LastName.ToLower().Contains(searchTerm)
+                );
+            }
+        }
+        else if (searchChoice == "2")
+        {
+            Console.Write("Enter phone number to search: ");
+            string? searchTerm = Console.ReadLine();
+            
+            if (!string.IsNullOrWhiteSpace(searchTerm))
+            {
+                results = contacts.FindAll(c => c.MobileNumber.Contains(searchTerm));
+            }
+        }
+        else
+        {
+            Console.WriteLine("Invalid search option.");
+            return;
+        }
+
+        if (results.Count == 0)
+        {
+            Console.WriteLine("No contacts found.");
+        }
+        else
+        {
+            Console.WriteLine($"\n===== SEARCH RESULTS ({results.Count} found) =====");
+            for (int i = 0; i < results.Count; i++)
+            {
+                int originalIndex = contacts.IndexOf(results[i]) + 1;
+                Console.WriteLine($"{i + 1}. {results[i].FirstName} {results[i].LastName} ({results[i].MobileNumber})");
+            }
+        }
+    }
+
+    static bool ContactExists(List<PhoneBook> contacts, string? mobile, string? email)
+    {
+        foreach (var contact in contacts)
+        {
+            if (!string.IsNullOrWhiteSpace(mobile) && contact.MobileNumber == mobile)
+                return true;
+            if (!string.IsNullOrWhiteSpace(email) && contact.Email == email)
+                return true;
+        }
+        return false;
     }
 }

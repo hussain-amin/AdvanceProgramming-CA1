@@ -3,17 +3,17 @@
     "FirstName": "Hussain",
     "LastName": "Manj",
     "Company": "DBS",
-    "MobileNumber": "0894055620",
+    "MobileNumber": "894055620",
     "Email": "hussainamin@gmail.com",
     "Birthdate": "25/12/2002"
   },
   {
-    "FirstName": "haris",
-    "LastName": "jason",
+    "FirstName": "Haris",
+    "LastName": "Jason",
     "Company": "AIB",
-    "MobileNumber": "08945563",
+    "MobileNumber": "894556300",
     "Email": "haris@gmail.com",
-    "Birthdate": "12/23/20"
+    "Birthdate": "12/23/1990"
   },
   {
     "FirstName": "Axel",
@@ -21,6 +21,102 @@
     "Company": "AIB",
     "MobileNumber": "894055620",
     "Email": "ahmad@gmail.com",
-    "Birthdate": "12/23/3333"
+    "Birthdate": "12/23/1995"
+  },
+  {
+    "FirstName": "Emma",
+    "LastName": "Wilson",
+    "Company": "Google",
+    "MobileNumber": "851234567",
+    "Email": "emma.wilson@gmail.com",
+    "Birthdate": "15/06/1998"
+  },
+  {
+    "FirstName": "Liam",
+    "LastName": "O\u0027Brien",
+    "Company": "Microsoft",
+    "MobileNumber": "872345678",
+    "Email": "liam.obrien@gmail.com",
+    "Birthdate": "22/03/2000"
+  },
+  {
+    "FirstName": "Sophie",
+    "LastName": "Murphy",
+    "Company": "Apple",
+    "MobileNumber": "863456789",
+    "Email": "sophie.murphy@gmail.com",
+    "Birthdate": "08/11/1999"
+  },
+  {
+    "FirstName": "James",
+    "LastName": "O\u0027Neill",
+    "Company": "Amazon",
+    "MobileNumber": "894567890",
+    "Email": "james.oneill@gmail.com",
+    "Birthdate": "30/07/2001"
+  },
+  {
+    "FirstName": "Olivia",
+    "LastName": "Kelly",
+    "Company": "DBS",
+    "MobileNumber": "855678901",
+    "Email": "olivia.kelly@gmail.com",
+    "Birthdate": "14/09/1997"
+  },
+  {
+    "FirstName": "Noah",
+    "LastName": "Ryan",
+    "Company": "IBM",
+    "MobileNumber": "876789012",
+    "Email": "noah.ryan@gmail.com",
+    "Birthdate": "19/04/2002"
+  },
+  {
+    "FirstName": "Ava",
+    "LastName": "Thompson",
+    "Company": "Intel",
+    "MobileNumber": "847890123",
+    "Email": "ava.thompson@gmail.com",
+    "Birthdate": "27/01/1996"
+  },
+  {
+    "FirstName": "Ethan",
+    "LastName": "Davis",
+    "Company": "Google",
+    "MobileNumber": "858901234",
+    "Email": "ethan.davis@gmail.com",
+    "Birthdate": "05/12/1999"
+  },
+  {
+    "FirstName": "Isabella",
+    "LastName": "Martinez",
+    "Company": "Facebook",
+    "MobileNumber": "869012345",
+    "Email": "isabella.martinez@gmail.com",
+    "Birthdate": "12/05/2000"
+  },
+  {
+    "FirstName": "Mason",
+    "LastName": "Anderson",
+    "Company": "Oracle",
+    "MobileNumber": "880123456",
+    "Email": "mason.anderson@gmail.com",
+    "Birthdate": "23/08/2001"
+  },
+  {
+    "FirstName": "Charlotte",
+    "LastName": "Taylor",
+    "Company": "Cisco",
+    "MobileNumber": "851123456",
+    "Email": "charlotte.taylor@gmail.com",
+    "Birthdate": "11/02/1998"
+  },
+  {
+    "FirstName": "Halen",
+    "LastName": "Major",
+    "Company": "DBS",
+    "MobileNumber": "892233445",
+    "Email": "halen2@dbs.ie",
+    "Birthdate": "12/05/2000"
   }
 ]
