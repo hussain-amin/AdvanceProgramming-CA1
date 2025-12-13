@@ -1,6 +1,7 @@
 import socket
 import json
 import logging
+import ssl
 
 # Setup logging for audit trail
 logging.basicConfig(
@@ -105,12 +106,17 @@ def run_client(server_host="127.0.0.1", server_port=5000):
     applicant["StartMonth"] = int(month_input)
     logging.info(f"Start Month: {applicant['StartMonth']}")
     
-    # Connect to server
+    # Connect to server with TLS
     try:
+        context = ssl.create_default_context()
+        context.check_hostname = False
+        context.verify_mode = ssl.CERT_NONE
+        
         client_socket = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
         client_socket.settimeout(10)
+        client_socket = context.wrap_socket(client_socket, server_hostname=server_host)
         client_socket.connect((server_host, server_port))
-        logging.info(f"Connected to server at {server_host}:{server_port}")
+        logging.info(f"Connected to server at {server_host}:{server_port} (TLS)")
         
     except socket.timeout:
         print("Error: Connection to server timed out.")

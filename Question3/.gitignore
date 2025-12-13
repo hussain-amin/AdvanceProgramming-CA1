@@ -2,3 +2,6 @@
 *.log
 __pycache__/
 *.pyc
+*.crt
+*.key
+generate_certificates.py

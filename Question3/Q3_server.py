@@ -5,6 +5,7 @@ from mysql.connector import errorcode
 import datetime
 import logging
 import os
+import ssl
 from dotenv import load_dotenv
 
 # Load environment variables from .env file
@@ -156,12 +157,16 @@ def save_application(applicant):
         return None
 
 def start_server(host="127.0.0.1", port=5000):
-    """Start TCP server and listen for connections"""
+    """Start TCP server with TLS and listen for connections"""
     
     initialize_database()
     
-    print(f"[SERVER] Starting server on {host}:{port}...")
+    print(f"[SERVER] Starting secure server on {host}:{port}...")
     logging.info(f"Server starting on {host}:{port}")
+    
+    # Create SSL context
+    context = ssl.SSLContext(ssl.PROTOCOL_TLS_SERVER)
+    context.load_cert_chain("server.crt", "server.key")
     
     server_socket = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
     server_socket.bind((host, port))
@@ -174,7 +179,9 @@ def start_server(host="127.0.0.1", port=5000):
         while True:
             try:
                 client_socket, addr = server_socket.accept()
-                print(f"[SERVER] Connected to {addr}")
+                # Wrap socket with SSL
+                client_socket = context.wrap_socket(client_socket, server_side=True)
+                print(f"[SERVER] Secure connection from {addr}")
                 logging.info(f"Client connected from {addr}")
                 
                 try:
